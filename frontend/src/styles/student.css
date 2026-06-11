@@ -1,0 +1,976 @@
+/* Student Dashboard & Components Styles */
+
+/* ============================================
+   STUDENT DASHBOARD MAIN
+   ============================================ */
+
+.student-dashboard-wrapper {
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
+  min-height: calc(100vh - 60px);
+}
+
+.student-dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.student-header {
+  margin-bottom: 40px;
+}
+
+.student-greeting {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.student-greeting-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Quick Actions Bar */
+.student-quick-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.quick-action-btn {
+  padding: 12px 24px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.quick-action-btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+}
+
+.quick-action-btn-primary:hover {
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+  transform: translateY(-2px);
+}
+
+.quick-action-btn-secondary {
+  background: white;
+  color: #6366f1;
+  border: 2px solid #6366f1;
+}
+
+.quick-action-btn-secondary:hover {
+  background: #f0f4ff;
+}
+
+/* ============================================
+   MENTOR LIST / DISCOVERY
+   ============================================ */
+
+.mentor-discovery-section {
+  margin-bottom: 40px;
+}
+
+.mentor-discovery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.mentor-discovery-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.mentor-filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: 2px solid #d1d5db;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+.filter-btn.active {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: white;
+}
+
+.mentors-display-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* Mentor Card - Student View */
+.mentor-card-student {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+}
+
+.mentor-card-student:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(99, 102, 241, 0.15);
+}
+
+.mentor-card-image {
+  width: 100%;
+  height: 180px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 60px;
+  position: relative;
+}
+
+.mentor-card-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.mentor-card-content {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.mentor-card-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 4px;
+}
+
+.mentor-card-expertise {
+  font-size: 12px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.mentor-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mentor-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.mentor-star {
+  color: #fbbf24;
+  font-size: 14px;
+}
+
+.mentor-star.empty {
+  color: #e5e7eb;
+}
+
+.mentor-rating-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.mentor-rating-count {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.mentor-card-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f3f4f6;
+  margin: 12px 0;
+}
+
+.mentor-stat {
+  text-align: center;
+}
+
+.mentor-stat-number {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.mentor-stat-label {
+  font-size: 11px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mentor-card-bio {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  flex: 1;
+}
+
+.mentor-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mentor-card-actions .btn {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mentor-card-actions .btn-book {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+}
+
+.mentor-card-actions .btn-book:hover {
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+  transform: translateY(-2px);
+}
+
+.mentor-card-actions .btn-view {
+  background: transparent;
+  color: #6366f1;
+  border: 2px solid #6366f1;
+}
+
+.mentor-card-actions .btn-view:hover {
+  background: #6366f1;
+  color: white;
+}
+
+/* ============================================
+   BOOK SESSION FORM
+   ============================================ */
+
+.book-session-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.book-session-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+}
+
+.book-session-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.book-session-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 30px;
+}
+
+.mentee-info {
+  background: #f9fafb;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  border-left: 4px solid #6366f1;
+}
+
+.mentee-info-title {
+  font-size: 12px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.mentee-info-value {
+  font-size: 15px;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.session-form-group {
+  margin-bottom: 20px;
+}
+
+.session-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.session-form-group label .required {
+  color: #ef4444;
+}
+
+.session-form-group input,
+.session-form-group select,
+.session-form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.session-form-group input:focus,
+.session-form-group select:focus,
+.session-form-group textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  background: #f9fafb;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.session-form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.session-time-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.session-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.session-actions .btn {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.session-actions .btn-submit {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+}
+
+.session-actions .btn-submit:hover {
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+  transform: translateY(-2px);
+}
+
+.session-actions .btn-cancel {
+  background: white;
+  color: #6b7280;
+  border: 2px solid #d1d5db;
+}
+
+.session-actions .btn-cancel:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+/* ============================================
+   MY BOOKINGS / SESSIONS
+   ============================================ */
+
+.my-bookings-section {
+  margin-bottom: 40px;
+}
+
+.my-bookings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.my-bookings-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.bookings-view-toggle {
+  display: flex;
+  gap: 8px;
+  background: white;
+  padding: 4px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+.toggle-btn {
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn.active {
+  background: #6366f1;
+  color: white;
+}
+
+.bookings-list-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.booking-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.booking-card-header {
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.booking-mentor-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: white;
+}
+
+.booking-status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.booking-status-badge.pending {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.booking-status-badge.confirmed {
+  background: rgba(16, 185, 129, 0.2);
+  color: #86efac;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.booking-card-body {
+  padding: 20px;
+  flex: 1;
+}
+
+.booking-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.booking-detail-icon {
+  font-size: 18px;
+  color: #6366f1;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.booking-detail-content {
+  flex: 1;
+}
+
+.booking-detail-label {
+  font-size: 11px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.booking-detail-value {
+  font-size: 14px;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.booking-card-footer {
+  padding: 15px 20px;
+  border-top: 1px solid #f3f4f6;
+  background: #fafbfc;
+  display: flex;
+  gap: 10px;
+}
+
+.booking-action-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.booking-action-btn-primary {
+  background: #6366f1;
+  color: white;
+}
+
+.booking-action-btn-primary:hover {
+  background: #4f46e5;
+}
+
+.booking-action-btn-secondary {
+  background: white;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+.booking-action-btn-secondary:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+.empty-bookings {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-bookings-icon {
+  font-size: 64px;
+  margin-bottom: 15px;
+  opacity: 0.5;
+}
+
+.empty-bookings-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.empty-bookings-text {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.empty-bookings-action {
+  display: inline-block;
+}
+
+/* ============================================
+   RATING / FEEDBACK FORM
+   ============================================ */
+
+.rating-section {
+  margin-bottom: 40px;
+}
+
+.rating-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.rating-header {
+  margin-bottom: 30px;
+}
+
+.rating-card-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.rating-card-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.mentor-selection {
+  background: #f9fafb;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  border-left: 4px solid #6366f1;
+}
+
+.mentor-selection-title {
+  font-size: 12px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.mentor-selection-value {
+  font-size: 15px;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.rating-form-group {
+  margin-bottom: 25px;
+}
+
+.rating-form-group label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.star-rating-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.star-rating-item {
+  font-size: 36px;
+  cursor: pointer;
+  color: #d1d5db;
+  transition: all 0.3s ease;
+  transform: scale(1);
+}
+
+.star-rating-item:hover,
+.star-rating-item.active {
+  color: #fbbf24;
+  transform: scale(1.15);
+}
+
+.rating-value-display {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.rating-form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 120px;
+  transition: all 0.3s ease;
+}
+
+.rating-form-group textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  background: #f9fafb;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.rating-form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.rating-form-actions .btn {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rating-form-actions .btn-submit {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+}
+
+.rating-form-actions .btn-submit:hover {
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+  transform: translateY(-2px);
+}
+
+.rating-form-actions .btn-cancel {
+  background: white;
+  color: #6b7280;
+  border: 2px solid #d1d5db;
+}
+
+.rating-form-actions .btn-cancel:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+/* Success Message */
+.rating-success {
+  background: #dcfce7;
+  border: 2px solid #10b981;
+  color: #166534;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideDown 0.3s ease;
+}
+
+.rating-success-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .mentors-display-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+
+  .session-time-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bookings-list-container {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .student-dashboard-wrapper {
+    padding: 20px 15px;
+  }
+
+  .student-greeting {
+    font-size: 24px;
+  }
+
+  .mentors-display-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mentor-discovery-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .mentor-filters {
+    width: 100%;
+  }
+
+  .my-bookings-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .bookings-list-container {
+    grid-template-columns: 1fr;
+  }
+
+  .session-actions,
+  .rating-form-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .book-session-card,
+  .rating-card {
+    padding: 20px;
+  }
+
+  .mentor-card-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-dashboard-wrapper {
+    padding: 15px 12px;
+  }
+
+  .student-greeting {
+    font-size: 20px;
+  }
+
+  .student-quick-actions {
+    flex-direction: column;
+  }
+
+  .quick-action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mentor-discovery-section {
+    margin-bottom: 30px;
+  }
+
+  .book-session-wrapper {
+    padding: 15px;
+  }
+
+  .book-session-card {
+    padding: 15px;
+  }
+
+  .mentor-card-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .mentor-star {
+    font-size: 12px;
+  }
+
+  .star-rating-item {
+    font-size: 28px;
+  }
+
+  .rating-card {
+    padding: 15px;
+  }
+
+  .session-form-group input,
+  .session-form-group select,
+  .session-form-group textarea,
+  .rating-form-group textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  .booking-card-header {
+    padding: 12px 15px;
+  }
+
+  .booking-card-body {
+    padding: 15px;
+  }
+
+  .booking-card-footer {
+    padding: 12px 15px;
+    flex-direction: column;
+  }
+
+  .booking-action-btn {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

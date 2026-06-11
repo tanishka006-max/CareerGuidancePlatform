@@ -1,0 +1,133 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.home {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1f2b4d, #1f7f8b);
+  color: white;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo-icon {
+  margin-right: 8px;
+}
+
+.ai {
+  color: #ff6f61;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links li {
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.nav-links .active {
+  color: #ff6f61;
+  opacity: 1;
+}
+
+.nav-buttons button {
+  margin-left: 15px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.sign-in {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+}
+
+.get-started {
+  background: #ff6f61;
+  color: white;
+}
+
+/* HERO SECTION */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.hero h1 {
+  font-size: 55px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero h1 span {
+  color: #ff6f61;
+}
+
+.hero p {
+  margin-top: 25px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.hero-buttons {
+  margin-top: 40px;
+}
+
+.primary-btn {
+  background: #ff6f61;
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: none;
+  color: white;
+  margin-right: 15px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.secondary-btn {
+  background: transparent;
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: 1px solid white;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin-top: 70px;
+}
+
+.stats h2 {
+  font-size: 30px;
+}
+
+.stats p {
+  opacity: 0.8;
+}

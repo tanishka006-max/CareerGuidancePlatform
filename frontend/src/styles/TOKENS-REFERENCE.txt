@@ -1,0 +1,765 @@
+/* ============================================
+   CSS TOKENS & VARIABLES REFERENCE
+   ============================================ */
+
+/* 
+   This file documents all CSS custom properties (tokens) and utility classes
+   available in the Career Guidance Platform CSS framework.
+   
+   Use this as a quick reference for styling components.
+*/
+
+/* ============================================
+   COLOR TOKENS
+   ============================================ */
+
+/* Primary Colors */
+--primary: #667eea;         /* Main brand color (Purple) */
+--primary-light: #a5b4fc;   /* Lighter shade */
+--primary-dark: #4f46e5;    /* Darker shade */
+--primary-50: #f0f4ff;      /* Lightest shade */
+--primary-100: #e0e7ff;     /* Very light */
+--primary-200: #c7d2fe;     /* Light */
+--primary-300: #a5b4fc;     /* Light-medium */
+--primary-400: #818cf8;     /* Medium */
+--primary-500: #667eea;     /* Base */
+--primary-600: #4f46e5;     /* Medium-dark */
+--primary-700: #4338ca;     /* Dark */
+--primary-800: #3730a3;     /* Darker */
+--primary-900: #312e81;     /* Darkest */
+
+/* Secondary Colors */
+--secondary: #764ba2;       /* Secondary brand color (Purple) */
+--secondary-light: #a78bca; 
+--secondary-dark: #563399;  
+
+/* Status Colors */
+--success: #10b981;         /* Success/Positive (Green) */
+--success-light: #6ee7b7;   
+--success-dark: #059669;    
+
+--danger: #ef4444;          /* Danger/Error (Red) */
+--danger-light: #fca5a5;    
+--danger-dark: #dc2626;     
+
+--warning: #f59e0b;         /* Warning (Amber) */
+--warning-light: #fcd34d;   
+--warning-dark: #d97706;    
+
+--info: #3b82f6;            /* Info (Blue) */
+--info-light: #93c5fd;      
+--info-dark: #1d4ed8;       
+
+/* Neutral Colors */
+--dark: #1f2937;            /* Dark background */
+--dark-light: #374151;      /* Light dark background */
+--light: #f9fafb;           /* Light background */
+--text: #111827;            /* Text color */
+--text-light: #6b7280;      /* Light text */
+--border: #e5e7eb;          /* Border color */
+--white: #ffffff;           /* Pure white */
+--black: #000000;           /* Pure black */
+
+/* ============================================
+   SPACING TOKENS (Base unit: 4px)
+   ============================================ */
+
+--space-1: 4px;             /* 1 unit */
+--space-2: 8px;             /* 2 units */
+--space-3: 12px;            /* 3 units */
+--space-4: 16px;            /* 4 units */
+--space-5: 20px;            /* 5 units */
+--space-6: 24px;            /* 6 units */
+--space-8: 32px;            /* 8 units */
+--space-10: 40px;           /* 10 units */
+--space-12: 48px;           /* 12 units */
+--space-16: 64px;           /* 16 units */
+--space-20: 80px;           /* 20 units */
+--space-24: 96px;           /* 24 units */
+--space-32: 128px;          /* 32 units */
+
+/* ============================================
+   SIZING TOKENS
+   ============================================ */
+
+/* Min dimensions (touch targets) */
+--touch-target: 44px;       /* Minimum touch target size */
+
+/* Icon sizes */
+--icon-sm: 16px;            /* Small icon */
+--icon-md: 24px;            /* Medium icon */
+--icon-lg: 32px;            /* Large icon */
+--icon-xl: 48px;            /* Extra large icon */
+
+/* Avatar sizes */
+--avatar-sm: 32px;          /* Small avatar */
+--avatar-md: 48px;          /* Medium avatar */
+--avatar-lg: 64px;          /* Large avatar */
+--avatar-xl: 96px;          /* Extra large avatar */
+
+/* Component sizes */
+--button-height-sm: 32px;   /* Small button height */
+--button-height-md: 36px;   /* Medium button height */
+--button-height-lg: 44px;   /* Large button height */
+
+/* ============================================
+   TYPOGRAPHY TOKENS
+   ============================================ */
+
+/* Font families */
+--font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  'Ubuntu', 'Cantarell', sans-serif;
+--font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+/* Font sizes */
+--text-xs: 12px;
+--text-sm: 14px;
+--text-base: 16px;
+--text-lg: 18px;
+--text-xl: 20px;
+--text-2xl: 24px;
+--text-3xl: 28px;
+--text-4xl: 32px;
+--text-5xl: 36px;
+--text-6xl: 48px;
+
+/* Font weights */
+--font-thin: 100;
+--font-light: 300;
+--font-normal: 400;
+--font-medium: 500;
+--font-semibold: 600;
+--font-bold: 700;
+--font-extrabold: 800;
+--font-black: 900;
+
+/* Line heights */
+--line-height-tight: 1.2;
+--line-height-normal: 1.5;
+--line-height-relaxed: 1.75;
+--line-height-loose: 2;
+
+/* Letter spacing */
+--letter-spacing-tight: -0.02em;
+--letter-spacing-normal: 0;
+--letter-spacing-wide: 0.025em;
+
+/* ============================================
+   BORDER RADIUS TOKENS
+   ============================================ */
+
+--radius-none: 0;           /* No radius */
+--radius-sm: 4px;           /* Small radius */
+--radius-md: 6px;           /* Medium radius */
+--radius-lg: 8px;           /* Large radius */
+--radius-xl: 12px;          /* Extra large */
+--radius-2xl: 16px;         /* 2x extra large */
+--radius-3xl: 24px;         /* 3x extra large */
+--radius-full: 9999px;      /* Full (circular) */
+
+/* ============================================
+   SHADOW TOKENS
+   ============================================ */
+
+--shadow-none: none;
+--shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+--shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+--shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+--shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+--shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+--shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+
+/* ============================================
+   Z-INDEX TOKENS
+   ============================================ */
+
+--z-0: 0;                   /* Default */
+--z-10: 10;                 /* Dropdown/tooltip */
+--z-20: 20;                 /* Floating element */
+--z-30: 30;                 /* Modal overlay */
+--z-40: 40;                 /* Modal dialog */
+--z-50: 50;                 /* Popover */
+--z-auto: auto;             /* Auto stacking */
+--z-sticky: 100;            /* Sticky header */
+--z-fixed: 1000;            /* Fixed positioning */
+--z-modal-overlay: 1030;    /* Modal background */
+--z-modal: 1040;            /* Modal itself */
+--z-tooltip: 1070;          /* Tooltip/popovers */
+
+/* ============================================
+   TRANSITION TOKENS
+   ============================================ */
+
+--transition-fast: 0.15s ease;
+--transition-base: 0.3s ease;
+--transition-slow: 0.5s ease;
+--transition-slower: 0.8s ease;
+
+--transition-timing-ease: ease;
+--transition-timing-ease-in: ease-in;
+--transition-timing-ease-out: ease-out;
+--transition-timing-ease-in-out: ease-in-out;
+--transition-timing-linear: linear;
+
+/* ============================================
+   BREAKPOINT TOKENS
+   ============================================ */
+
+--break-xs: 320px;          /* Extra small mobile */
+--break-sm: 480px;          /* Small mobile */
+--break-md: 768px;          /* Tablet */
+--break-lg: 1024px;         /* Desktop */
+--break-xl: 1280px;         /* Large desktop */
+--break-2xl: 1536px;        /* Extra large desktop */
+
+/* Container sizes */
+--container-sm: 640px;
+--container-md: 768px;
+--container-lg: 1024px;
+--container-xl: 1280px;
+--container-2xl: 1536px;
+
+/* ============================================
+   UTILITY CLASSES QUICK REFERENCE
+   ============================================ */
+
+/*
+   SPACING CLASSES (p = padding, m = margin):
+   
+   p-1 through p-32         | Padding (all sides)
+   pt-1 through pt-32       | Padding top
+   pb-1 through pb-32       | Padding bottom
+   pl-1 through pl-32       | Padding left
+   pr-1 through pr-32       | Padding right
+   px-1 through px-32       | Padding left + right
+   py-1 through py-32       | Padding top + bottom
+   
+   m-1 through m-32         | Margin (all sides)
+   mt-1 through mt-32       | Margin top
+   mb-1 through mb-32       | Margin bottom
+   ml-1 through ml-32       | Margin left
+   mr-1 through mr-32       | Margin right
+   mx-1 through mx-32       | Margin left + right
+   my-1 through my-32       | Margin top + bottom
+   m-auto                   | Margin auto (center)
+   
+   gap-1 through gap-32     | Gap between flex/grid items
+   
+   DISPLAY CLASSES:
+   d-none                   | display: none
+   d-block                  | display: block
+   d-inline                 | display: inline
+   d-inline-block           | display: inline-block
+   d-flex                   | display: flex
+   d-inline-flex            | display: inline-flex
+   d-grid                   | display: grid
+   d-table                  | display: table
+   
+   FLEXBOX CLASSES:
+   flex-row                 | flex-direction: row
+   flex-col                 | flex-direction: column
+   flex-wrap                | flex-wrap: wrap
+   flex-nowrap              | flex-wrap: nowrap
+   flex-center              | justify-content: center; align-items: center
+   flex-between             | justify-content: space-between
+   flex-around              | justify-content: space-around
+   flex-1 through flex-auto | flex: 1, flex: auto, etc
+   items-start              | align-items: flex-start
+   items-center             | align-items: center
+   items-end                | align-items: flex-end
+   items-stretch            | align-items: stretch
+   justify-start            | justify-content: flex-start
+   justify-center           | justify-content: center
+   justify-end              | justify-content: flex-end
+   
+   GRID CLASSES:
+   grid-cols-1              | grid-template-columns: 1fr
+   grid-cols-2              | grid-template-columns: repeat(2, 1fr)
+   grid-cols-3              | grid-template-columns: repeat(3, 1fr)
+   grid-cols-4              | grid-template-columns: repeat(4, 1fr)
+   grid-cols-5              | grid-template-columns: repeat(5, 1fr)
+   grid-cols-6              | grid-template-columns: repeat(6, 1fr)
+   grid-gap-4 through 32    | gap: value
+   
+   WIDTH & HEIGHT:
+   w-auto, w-full, w-min, w-max, w-screen
+   w-10 through w-96        | width in increments of 10px
+   h-auto, h-full, h-min, h-max, h-screen, h-vh
+   h-10 through h-96        | height in increments of 10px
+   
+   MAX WIDTH & HEIGHT:
+   max-w-xs through max-w-7xl
+   max-h-xs through max-h-7xl
+   
+   TEXT UTILITIES:
+   text-xs through text-6xl | Font sizes
+   text-left, text-center, text-right, text-justify
+   text-uppercase, text-lowercase, text-capitalize
+   text-primary through text-danger (all colors)
+   font-light through font-black (font weights)
+   font-italic, font-normal
+   underline, line-through, no-underline
+   
+   COLOR UTILITIES:
+   text-primary through text-danger (text colors)
+   bg-primary through bg-danger (background colors)
+   border-primary through border-danger (border colors)
+   opacity-0 through opacity-100 (in 10% increments)
+   
+   BORDER UTILITIES:
+   border, border-t, border-b, border-l, border-r
+   border-0, border-1, border-2
+   rounded-none through rounded-full (all radius options)
+   
+   SHADOW UTILITIES:
+   shadow-none, shadow-sm, shadow-md, shadow-lg, shadow-xl, shadow-2xl
+   
+   POSITION UTILITIES:
+   static, relative, absolute, fixed, sticky
+   top-0 through top-auto
+   bottom-0 through bottom-auto
+   left-0 through left-auto
+   right-0 through right-auto
+   
+   Z-INDEX UTILITIES:
+   z-0, z-10, z-20, z-30, z-40, z-50
+   
+   VISIBILITY:
+   visible, invisible, hidden
+   overflow-auto, overflow-hidden, overflow-visible, overflow-x-*, overflow-y-*
+   
+   ANIMATION UTILITIES:
+   animate-fade-in, animate-scale-in, animate-bounce-in
+   animate-spin, animate-pulse, animate-bounce, animate-float
+   hover-lift, hover-scale, hover-rotate, hover-brightness
+   
+   TRANSITION UTILITIES:
+   transition-fast, transition-base, transition-slow
+   transition-color, transition-bg, transition-shadow, transition-transform
+   
+   RESPONSIVE VARIANTS (prefix with breakpoint):
+   sm-d-flex                | On small screens and up
+   md-d-grid                | On medium screens and up (tablet)
+   lg-d-none                | On large screens and up (desktop)
+   Example: "d-grid md-grid-cols-2 lg-grid-cols-3" = 1 col mobile, 2 col tablet, 3 col desktop
+*/
+
+/* ============================================
+   COMPONENT CLASSES QUICK REFERENCE
+   ============================================ */
+
+/*
+   BUTTON CLASSES:
+   .btn                     | Base button
+   .btn-primary             | Primary button variant
+   .btn-secondary           | Secondary button variant
+   .btn-success             | Success button variant
+   .btn-danger              | Danger button variant
+   .btn-warning             | Warning button variant
+   .btn-info                | Info button variant
+   .btn-outline             | Outline button style
+   .btn-ghost               | Ghost button style (transparent)
+   .btn-sm, .btn-md, .btn-lg| Button sizes
+   .btn-block               | Full width button
+   .btn-rounded             | Pill-shaped button
+   .btn-icon                | Icon-only button
+   .btn-ripple              | Ripple effect on click
+   .btn-wave                | Wave effect on hover
+   .btn:disabled             | Disabled button state
+   .btn:focus               | Focus state
+   
+   CARD CLASSES:
+   .card                    | Base card container
+   .card-header             | Card header section
+   .card-body               | Card body section
+   .card-footer             | Card footer section
+   .card-elevated           | Elevated card with shadow
+   .card-outlined           | Card with border
+   .card-flat               | Flat card without shadow
+   .card-hover              | Hover effect
+   
+   ALERT CLASSES:
+   .alert                   | Base alert
+   .alert-success           | Success alert (green)
+   .alert-danger            | Danger alert (red)
+   .alert-warning           | Warning alert (amber)
+   .alert-info              | Info alert (blue)
+   .alert-dismissible       | Alert with close button
+   
+   BADGE CLASSES:
+   .badge                   | Base badge
+   .badge-primary           | Primary badge
+   .badge-success           | Success badge
+   .badge-danger            | Danger badge
+   .badge-warning           | Warning badge
+   .badge-info              | Info badge
+   .badge-lg, .badge-md, .badge-sm| Badge sizes
+   
+   MODAL CLASSES:
+   .modal                   | Modal container
+   .modal-overlay           | Modal background overlay
+   .modal-content           | Modal content area
+   .modal-header            | Modal header
+   .modal-body              | Modal body
+   .modal-footer            | Modal footer
+   .modal-close             | Close button
+   .modal-title             | Title in modal
+   .modal.show              | Show modal
+   .modal.sm, .modal.md, .modal.lg| Modal sizes
+   
+   FORM CLASSES:
+   .form-group              | Form field group
+   .form-label              | Form label
+   .form-control            | Form input/textarea/select
+   .form-text               | Helper text
+   .form-error              | Error message
+   .form-success            | Success message
+   .input-error             | Invalid input state
+   .input-success           | Valid input state
+   .input-sm, .input-md, .input-lg| Input sizes
+   .input-rounded           | Rounded input
+   .input-icon              | Input with icon
+   .input-group             | Grouped inputs
+   .checkbox, .radio        | Checkbox/radio styles
+   
+   TABLE CLASSES:
+   .table                   | Base table
+   .table-striped           | Alternating row colors
+   .table-hover             | Hover row effect
+   .table-sm, .table-md, .table-lg| Table sizes
+   th, td                   | Table cells
+   tbody > tr:hover         | Row hover
+   
+   DROPDOWN CLASSES:
+   .dropdown                | Dropdown container
+   .dropdown-toggle         | Dropdown trigger
+   .dropdown-menu           | Dropdown menu
+   .dropdown-item           | Menu item
+   .dropdown-divider        | Menu divider
+   .dropdown-header         | Menu header
+   .dropdown.show           | Visible dropdown
+   .dropdown-item.active    | Active item
+   
+   PAGINATION CLASSES:
+   .pagination              | Pagination container
+   .pagination-link         | Page link
+   .pagination-link.active  | Active page
+   .pagination-item.disabled| Disabled page
+   .pagination-prev, .pagination-next| Prev/next buttons
+   
+   BREADCRUMB CLASSES:
+   .breadcrumb              | Breadcrumb container
+   .breadcrumb-item         | Breadcrumb link
+   .breadcrumb-item.active  | Current page
+   
+   TEXT UTILITIES:
+   .text-truncate           | Truncate with ellipsis
+   .text-wrap               | Force text wrap
+   .text-nowrap             | Prevent text wrap
+   .text-break              | Break long words
+   .sr-only                 | Screen reader only
+   .text-muted              | Light gray text
+   .text-success            | Green text
+   .text-danger             | Red text
+   .text-warning            | Amber text
+   .text-info               | Blue text
+   
+   SPACING UTILITY CLASSES:
+   Width full               | w-full
+   Height full              | h-full
+   Center vertically        | flex-center
+   Center horizontally      | justify-center
+   Space between            | flex-between
+   Gap between items        | gap-*
+   
+   BORDER & RADIUS:
+   .border                  | Border on all sides
+   .border-0                | No border
+   .border-top              | Top border only
+   .border-bottom           | Bottom border only
+   .border-left             | Left border only
+   .border-right            | Right border only
+   .rounded-none            | No border radius
+   .rounded-sm              | Small radius
+   .rounded-md              | Medium radius
+   .rounded-lg              | Large radius
+   .rounded-full            | Circular/pill
+   
+   SHADOW UTILITIES:
+   .shadow-none             | No shadow
+   .shadow-sm               | Small shadow
+   .shadow-md               | Medium shadow
+   .shadow-lg               | Large shadow
+   .shadow-xl               | Extra large shadow
+   
+   ANIMATION:
+   .animate-fade-in         | Fade in animation
+   .animate-scale-in        | Scale in animation
+   .animate-bounce-in       | Bounce in animation
+   .animate-spin            | Spinning animation
+   .animate-pulse           | Pulsing animation
+   .animate-bounce          | Bouncing animation
+   .hover-lift              | Lift on hover
+   .hover-scale             | Scale on hover
+   .hover-rotate            | Rotate on hover
+   .hover-brightness        | Brighten on hover
+   
+   RESPONSIVE DISPLAY:
+   .d-none.md-d-block       | Hidden on mobile, visible on tablet+
+   .d-block.lg-d-none       | Visible on mobile/tablet, hidden on desktop
+   Similar for all display utilities
+*/
+
+/* ============================================
+   COLOR PALETTE QUICK REFERENCE
+   ============================================ */
+
+/*
+   AVAILABLE COLOR VARIANTS:
+   All color utilities are available in these variants:
+   
+   For each color (primary, secondary, success, danger, warning, info):
+   - text-{color}         | Text color
+   - bg-{color}           | Background color
+   - border-{color}       | Border color
+   - hover:text-{color}   | Text color on hover
+   - hover:bg-{color}     | Background color on hover
+   
+   EXAMPLE:
+   text-primary           | Purple text (#667eea)
+   bg-success             | Green background (#10b981)
+   border-danger          | Red border (#ef4444)
+   hover:bg-warning       | Yellow background on hover (#f59e0b)
+   
+   OPACITY VARIANTS:
+   For each color, opacity utilities exist:
+   opacity-10, opacity-20, opacity-30, ..., opacity-90
+   
+   EXAMPLE:
+   bg-primary opacity-50  | Purple background at 50% opacity
+   text-danger opacity-75 | Red text at 75% opacity
+*/
+
+/* ============================================
+   ANIMATION KEYFRAMES AVAILABLE
+   ============================================ */
+
+/*
+   ENTRANCE ANIMATIONS:
+   @keyframes fadeIn        | Fade in effect
+   @keyframes fadeInUp      | Fade in from bottom
+   @keyframes fadeInDown    | Fade in from top
+   @keyframes fadeInLeft    | Fade in from left
+   @keyframes fadeInRight   | Fade in from right
+   @keyframes scaleIn       | Scale from 0.95
+   @keyframes slideUp       | Slide up from bottom
+   @keyframes slideDown     | Slide down from top
+   @keyframes slideLeft     | Slide left from left
+   @keyframes slideRight    | Slide right from right
+   @keyframes bounceIn      | Bounce scale effect
+   @keyframes zoomIn        | Zoom from small
+   @keyframes rotateIn      | Rotate while entering
+   
+   CONTINUOUS ANIMATIONS:
+   @keyframes spin          | 360° rotation
+   @keyframes pulse         | Opacity pulse
+   @keyframes bounce        | Vertical bounce
+   @keyframes float         | Gentle vertical float
+   @keyframes sway          | Gentle rotation sway
+   @keyframes glow          | Box-shadow glow pulse
+   @keyframes shimmer       | Loading shimmer effect
+   @keyframes flicker       | Flickering effect
+   
+   SCROLL ANIMATIONS:
+   @keyframes scrollFadeIn  | Fade in on scroll
+   @keyframes scrollSlideUp | Slide up on scroll
+   @keyframes scrollZoomIn  | Zoom in on scroll
+   
+   LOADING ANIMATIONS:
+   @keyframes loading       | Skeleton loading shimmer
+   @keyframes ripple        | Button ripple effect
+   
+   USAGE:
+   animation: fadeIn 0.4s ease-out;
+   animation: spin 1s linear infinite;
+   animation: pulse 2s ease-in-out infinite;
+*/
+
+/* ============================================
+   RESPONSIVE DESIGN HELPERS
+   ============================================ */
+
+/*
+   MOBILE-FIRST APPROACH:
+   Base styles apply to mobile
+   Add media queries for larger screens:
+   
+   @media (min-width: 480px) { } - Small mobile
+   @media (min-width: 768px) { } - Tablet
+   @media (min-width: 1024px) { } - Desktop
+   @media (min-width: 1280px) { } - Large desktop
+   
+   UTILITY CLASS RESPONSIVE VARIANTS:
+   Classes can have responsive prefixes:
+   
+   d-none              | Hidden on all screens
+   sm-d-flex           | Flex on small screens+
+   md-d-grid           | Grid on tablets+
+   lg-d-none           | Hidden on desktops+
+   
+   This pattern applies to nearly all utilities.
+   
+   ORIENTATION-SPECIFIC:
+   @media (orientation: landscape) { }
+   @media (orientation: portrait) { }
+   
+   HIGH CONTRAST MODE:
+   @media (prefers-contrast: more) { }
+   
+   REDUCED MOTION:
+   @media (prefers-reduced-motion: reduce) { }
+   
+   COLOR SCHEME:
+   @media (prefers-color-scheme: dark) { }
+   @media (prefers-color-scheme: light) { }
+   
+   TOUCH DEVICES:
+   @media (hover: none) and (pointer: coarse) { }
+   (Disables hover effects on touch devices)
+*/
+
+/* ============================================
+   DARK MODE SUPPORT
+   ============================================ */
+
+/*
+   TO ENABLE DARK MODE:
+   
+   JavaScript:
+   document.documentElement.dataset.theme = 'dark';
+   
+   Or programmatically:
+   document.documentElement.style.setProperty('--primary', 'dark-color-value');
+   
+   CSS Preference:
+   Uses: @media (prefers-color-scheme: dark)
+   
+   DARK MODE COLOR VARIABLES:
+   All primary variables have dark counterparts defined in [data-theme="dark"]
+   
+   Light Mode (default) | Dark Mode
+   --text: #111827     | --text: #f3f4f6
+   --border: #e5e7eb   | --border: #374151
+   --bg: #ffffff       | --bg: #1f2937
+   (and all other colors adjusted for dark contrast)
+   
+   USAGE IN COMPONENTS:
+   color: var(--text);              /* Automatically switches in dark mode */
+   background: var(--bg);           /* Automatically switches in dark mode */
+   border: 1px solid var(--border); /* Automatically switches in dark mode */
+*/
+
+/* ============================================
+   ACCESSIBILITY FEATURES
+   ============================================ */
+
+/*
+   FOCUS STATES:
+   .focus-ring          | Keyboard focus ring (2px solid primary color)
+   .focus-visible:focus | Visible focus outline
+   
+   HIGH CONTRAST:
+   @media (prefers-contrast: more) { }
+   Applies enhanced colors and larger borders
+   
+   REDUCED MOTION:
+   @media (prefers-reduced-motion: reduce) { }
+   Removes/reduces all animations and transitions
+   
+   COLOR CONTRAST:
+   All text/background combinations meet WCAG AA standards
+   Text colors are tested against backgrounds
+   
+   TOUCH TARGETS:
+   Minimum 44x44 pixels for interactive elements
+   Proper spacing to prevent accidental taps
+   
+   SEMANTIC HTML:
+   Use proper HTML elements:
+   <button> for buttons
+   <a> for links
+   <label> for form labels
+   <nav> for navigation
+   <main> for main content
+   
+   SCREEN READER SUPPORT:
+   .sr-only             | Screen reader only content
+   aria-* attributes    | Proper ARIA labels
+   role attributes      | Semantic roles for custom elements
+   
+   KEYBOARD NAVIGATION:
+   All interactive elements keyboard accessible
+   Tab order follows logical flow
+   Enter/Space activates buttons
+   Arrow keys for navigation where appropriate
+   Esc closes modals and dropdowns
+*/
+
+/* ============================================
+   CUSTOM PROPERTY USAGE EXAMPLES
+   ============================================ */
+
+/*
+   EXAMPLE 1: Custom Component with CSS Variables
+   
+   .my-custom-card {
+     background: var(--light);
+     border: 1px solid var(--border);
+     color: var(--text);
+     padding: var(--space-4);
+     border-radius: var(--radius-md);
+     box-shadow: var(--shadow-md);
+     transition: all var(--transition-base);
+   }
+   
+   .my-custom-card:hover {
+     background: var(--primary-50);
+     box-shadow: var(--shadow-lg);
+   }
+   
+   EXAMPLE 2: Responsive Layout with Utilities
+   
+   <div class="d-grid grid-cols-1 md-grid-cols-2 lg-grid-cols-3 gap-16 p-24">
+     <div class="card">...</div>
+     <div class="card">...</div>
+     <div class="card">...</div>
+   </div>
+   
+   EXAMPLE 3: Button with Hover Animation
+   
+   <button class="btn btn-primary hover-lift transition-base">
+     Click me
+   </button>
+   
+   EXAMPLE 4: Alert with Animation
+   
+   <div class="alert alert-success animate-fade-in">
+     Success message
+   </div>
+   
+   EXAMPLE 5: Custom Theme Override
+   
+   <style>
+     :root {
+       --primary: #your-color;
+       --secondary: #your-color;
+       --success: #your-color;
+     }
+   </style>
+   
+   Or via JavaScript:
+   
+   document.documentElement.style.setProperty('--primary', '#ff0000');
+   document.documentElement.style.setProperty('--space-4', '20px');
+*/

@@ -1,0 +1,751 @@
+/* ============================================
+   REACT COMPONENT IMPLEMENTATION GUIDE
+   Using the CSS Framework
+   ============================================ */
+
+/* ============================================
+   STEP 1: SET UP IMPORTS IN App.js
+   ============================================ */
+
+/*
+   In your App.js file, add these imports at the top (line 1-2):
+
+   import './index.css';
+   import './App.css';
+   import './styles/navbar.css';
+   import './styles/sidebar.css';
+   import './styles/components.css';
+   import './styles/utilities.css';
+   import './styles/auth.css';
+   import './styles/dashboard.css';
+   import './styles/student.css';
+   import './styles/mentor.css';
+   import './styles/admin.css';
+   import './styles/animations.css';
+   import './styles/responsive.css';
+   import './styles/themes.css';
+
+   This loads all CSS files in the correct order for your application.
+*/
+
+/* ============================================
+   EXAMPLE 1: BUTTON COMPONENT
+   ============================================ */
+
+/*
+   FILE: frontend/src/components/Button.js
+   
+   import React from 'react';
+   
+   const Button = ({ 
+     children, 
+     variant = 'primary', 
+     size = 'md', 
+     disabled = false,
+     onClick,
+     className = '',
+     ...props 
+   }) => {
+     const baseClasses = 'btn';
+     const variantClass = `btn-${variant}`; // btn-primary, btn-success, etc
+     const sizeClass = `btn-${size}`; // btn-sm, btn-md, btn-lg
+     
+     return (
+       <button 
+         className={`${baseClasses} ${variantClass} ${sizeClass} ${className}`}
+         disabled={disabled}
+         onClick={onClick}
+         {...props}
+       >
+         {children}
+       </button>
+     );
+   };
+   
+   export default Button;
+   
+   USAGE IN COMPONENTS:
+   
+   <Button variant="primary" size="lg">Click me</Button>
+   <Button variant="success">Success</Button>
+   <Button variant="danger" disabled>Disabled</Button>
+   <Button variant="outline" size="sm">Small outline</Button>
+*/
+
+/* ============================================
+   EXAMPLE 2: CARD COMPONENT
+   ============================================ */
+
+/*
+   FILE: frontend/src/components/Card.js
+   
+   import React from 'react';
+   
+   const Card = ({ 
+     children, 
+     header, 
+     footer, 
+     elevated = false,
+     className = '' 
+   }) => {
+     return (
+       <div className={`card ${elevated ? 'shadow-md' : ''} ${className}`}>
+         {header && <div className="card-header">{header}</div>}
+         <div className="card-body">
+           {children}
+         </div>
+         {footer && <div className="card-footer">{footer}</div>}
+       </div>
+     );
+   };
+   
+   export default Card;
+   
+   USAGE IN COMPONENTS:
+   
+   <Card header="Card Title" elevated>
+     <p>Card content goes here</p>
+   </Card>
+   
+   <Card 
+     header="Profile" 
+     footer={<Button>Save</Button>}
+   >
+     <form>{/* form fields */}</form>
+   </Card>
+*/
+
+/* ============================================
+   EXAMPLE 3: DASHBOARD LAYOUT
+   ============================================ */
+
+/*
+   FILE: frontend/src/pages/StudentDashboard.js
+   
+   import React, { useState } from 'react';
+   import Card from '../components/Card';
+   import Button from '../components/Button';
+   
+   const StudentDashboard = () => {
+     return (
+       <main className="main p-24">
+         <h1 className="mb-24">Welcome, Student</h1>
+         
+         {/* Stats Grid - Responsive: 4 columns desktop, 2 mobile */}
+         <div className="grid-cols-4 md-grid-cols-2 gap-16 mb-32">
+           <Card elevated>
+             <div className="stat-value">12</div>
+             <div className="stat-label">Available Mentors</div>
+           </Card>
+           
+           <Card elevated>
+             <div className="stat-value">5</div>
+             <div className="stat-label">Bookings</div>
+           </Card>
+           
+           <Card elevated>
+             <div className="stat-value">8</div>
+             <div className="stat-label">Sessions</div>
+           </Card>
+           
+           <Card elevated>
+             <div className="stat-value">4.8</div>
+             <div className="stat-label">Avg Rating</div>
+           </Card>
+         </div>
+         
+         {/* Mentor Discovery Section */}
+         <div className="mb-32">
+           <h2 className="mb-16">Find a Mentor</h2>
+           <div className="d-grid grid-cols-3 md-grid-cols-2 gap-16">
+             {/* Mentor cards will go here */}
+           </div>
+         </div>
+       </main>
+     );
+   };
+   
+   export default StudentDashboard;
+*/
+
+/* ============================================
+   EXAMPLE 4: FORM COMPONENT
+   ============================================ */
+
+/*
+   FILE: frontend/src/components/Form.js
+   
+   import React, { useState } from 'react';
+   import Button from './Button';
+   
+   const Form = ({ onSubmit, children }) => {
+     const [errors, setErrors] = useState({});
+     
+     const handleSubmit = (e) => {
+       e.preventDefault();
+       onSubmit();
+     };
+     
+     return (
+       <form onSubmit={handleSubmit} className="d-flex flex-col gap-16">
+         {children}
+       </form>
+     );
+   };
+   
+   const FormGroup = ({ label, id, error, children }) => {
+     return (
+       <div className="form-group">
+         {label && <label htmlFor={id} className="form-label">{label}</label>}
+         {children}
+         {error && <span className="form-error">{error}</span>}
+       </div>
+     );
+   };
+   
+   const Input = ({ id, type = 'text', error, ...props }) => {
+     return (
+       <input 
+         id={id}
+         type={type} 
+         className={`form-control ${error ? 'input-error' : ''}`}
+         {...props}
+       />
+     );
+   };
+   
+   export { Form, FormGroup, Input };
+   
+   USAGE IN COMPONENTS:
+   
+   import { Form, FormGroup, Input } from '../components/Form';
+   import Button from '../components/Button';
+   
+   <Form onSubmit={handleSubmit}>
+     <FormGroup label="Email" id="email" error={errors.email}>
+       <Input 
+         id="email" 
+         type="email" 
+         placeholder="your@email.com"
+         value={email}
+         onChange={(e) => setEmail(e.target.value)}
+       />
+     </FormGroup>
+     
+     <FormGroup label="Password" id="password" error={errors.password}>
+       <Input 
+         id="password" 
+         type="password" 
+         placeholder="Enter password"
+         value={password}
+         onChange={(e) => setPassword(e.target.value)}
+       />
+     </FormGroup>
+     
+     <Button type="submit" variant="primary" size="lg">
+       Sign In
+     </Button>
+   </Form>
+*/
+
+/* ============================================
+   EXAMPLE 5: MODAL COMPONENT
+   ============================================ */
+
+/*
+   FILE: frontend/src/components/Modal.js
+   
+   import React from 'react';
+   import Button from './Button';
+   
+   const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
+     if (!isOpen) return null;
+     
+     return (
+       <div className="modal-overlay d-flex items-center justify-center">
+         <div className={`modal modal-${size}`}>
+           <div className="modal-header d-flex justify-between items-center">
+             <h2 className="modal-title">{title}</h2>
+             <button 
+               className="modal-close btn-ghost"
+               onClick={onClose}
+             >
+               ×
+             </button>
+           </div>
+           <div className="modal-body">
+             {children}
+           </div>
+         </div>
+       </div>
+     );
+   };
+   
+   export default Modal;
+   
+   USAGE IN COMPONENTS:
+   
+   const [isOpen, setIsOpen] = useState(false);
+   
+   <button onClick={() => setIsOpen(true)} className="btn btn-primary">
+     Open Modal
+   </button>
+   
+   <Modal 
+     isOpen={isOpen} 
+     onClose={() => setIsOpen(false)}
+     title="Confirm Action"
+     size="md"
+   >
+     <p>Are you sure?</p>
+     <div className="d-flex gap-8">
+       <Button variant="danger" onClick={() => setIsOpen(false)}>
+         Cancel
+       </Button>
+       <Button variant="success">
+         Confirm
+       </Button>
+     </div>
+   </Modal>
+*/
+
+/* ============================================
+   EXAMPLE 6: MENTOR CARD WITH ANIMATIONS
+   ============================================ */
+
+/*
+   FILE: frontend/src/components/MentorCard.js
+   
+   import React from 'react';
+   import Button from './Button';
+   
+   const MentorCard = ({ mentor }) => {
+     return (
+       <div className="card mentor-card-student hover-lift animate-fade-in">
+         <div className="d-flex gap-16">
+           <img 
+             src={mentor.avatar} 
+             alt={mentor.name}
+             className="avatar avatar-lg rounded-full"
+           />
+           <div className="flex-1">
+             <h3 className="mb-4">{mentor.name}</h3>
+             <p className="text-sm text-light mb-8">{mentor.specialization}</p>
+             <div className="d-flex gap-4 mb-12">
+               <span className="badge badge-primary">
+                 ⭐ {mentor.rating}
+               </span>
+               <span className="badge">
+                 {mentor.experience} years
+               </span>
+             </div>
+             <Button 
+               variant="primary" 
+               size="sm"
+               onClick={() => handleBooking(mentor.id)}
+               className="w-full"
+             >
+               Book Session
+             </Button>
+           </div>
+         </div>
+       </div>
+     );
+   };
+   
+   export default MentorCard;
+   
+   KEY CSS CLASSES USED:
+   - .card - Card container
+   - .mentor-card-student - Specific styling for student mentor view
+   - .hover-lift - Elevates on hover with smooth transition
+   - .animate-fade-in - Fades in on mount
+   - .d-flex - Flexbox container
+   - .gap-16 - 16px gap between items
+   - .avatar - Avatar image styling
+   - .rounded-full - Circular shape
+   - .badge - Badge styling
+   - .w-full - Full width
+*/
+
+/* ============================================
+   EXAMPLE 7: TABLE COMPONENT
+   ============================================ */
+
+/*
+   FILE: frontend/src/components/Table.js
+   
+   import React from 'react';
+   
+   const Table = ({ columns, data, actions }) => {
+     return (
+       <div className="table-responsive">
+         <table className="management-table">
+           <thead>
+             <tr>
+               {columns.map(col => (
+                 <th key={col.key}>{col.label}</th>
+               ))}
+               {actions && <th>Actions</th>}
+             </tr>
+           </thead>
+           <tbody>
+             {data.map((row, idx) => (
+               <tr key={idx}>
+                 {columns.map(col => (
+                   <td key={col.key}>{row[col.key]}</td>
+                 ))}
+                 {actions && (
+                   <td>
+                     <div className="d-flex gap-8">
+                       {actions.map((action, i) => (
+                         <button
+                           key={i}
+                           className="btn btn-sm btn-outline"
+                           onClick={() => action.onClick(row.id)}
+                         >
+                           {action.label}
+                         </button>
+                       ))}
+                     </div>
+                   </td>
+                 )}
+               </tr>
+             ))}
+           </tbody>
+         </table>
+       </div>
+     );
+   };
+   
+   export default Table;
+   
+   USAGE IN COMPONENTS:
+   
+   const columns = [
+     { key: 'name', label: 'Name' },
+     { key: 'email', label: 'Email' },
+     { key: 'status', label: 'Status' }
+   ];
+   
+   const data = [
+     { id: 1, name: 'John', email: 'john@email.com', status: 'Active' },
+     { id: 2, name: 'Jane', email: 'jane@email.com', status: 'Active' }
+   ];
+   
+   const actions = [
+     { label: 'Edit', onClick: (id) => handleEdit(id) },
+     { label: 'Delete', onClick: (id) => handleDelete(id) }
+   ];
+   
+   <Table columns={columns} data={data} actions={actions} />
+*/
+
+/* ============================================
+   EXAMPLE 8: RESPONSIVE GRID LAYOUT
+   ============================================ */
+
+/*
+   FILE: frontend/src/pages/AdminDashboard.js
+   
+   import React from 'react';
+   
+   const AdminDashboard = () => {
+     return (
+       <main className="main p-24">
+         <h1 className="mb-32">Admin Dashboard</h1>
+         
+         {/* Stats Grid - Responsive */}
+         <div className="admin-stats-grid mb-32">
+           {/* 4 columns on desktop, 2 on tablet, 1 on mobile */}
+           <div className="stat-card">
+             <div className="stat-value">250</div>
+             <div className="stat-label">Total Users</div>
+           </div>
+           <div className="stat-card">
+             <div className="stat-value">45</div>
+             <div className="stat-label">Mentors</div>
+           </div>
+           <div className="stat-card">
+             <div className="stat-value">1,250</div>
+             <div className="stat-label">Sessions</div>
+           </div>
+           <div className="stat-card">
+             <div className="stat-value">$5,200</div>
+             <div className="stat-label">Revenue</div>
+           </div>
+         </div>
+         
+         {/* Category Management Grid */}
+         <h2 className="mb-16">Manage Categories</h2>
+         <div className="manage-categories-grid mb-32">
+           {/* grid-cols-3 automatically becomes 1 column on mobile */}
+           {/* ... category cards ... */}
+         </div>
+       </main>
+     );
+   };
+   
+   RESPONSIVE BEHAVIOR:
+   - Desktop (1024px+): Full 4-column or 3-column layout
+   - Tablet (768px+): 2-column or 2-column layout
+   - Mobile (480px+): 1-column layout
+   - Extra small mobile: Single column, full width
+*/
+
+/* ============================================
+   EXAMPLE 9: DARK MODE TOGGLE
+   ============================================ */
+
+/*
+   FILE: frontend/src/components/ThemeToggle.js
+   
+   import React, { useState, useEffect } from 'react';
+   
+   const ThemeToggle = () => {
+     const [isDark, setIsDark] = useState(false);
+     
+     useEffect(() => {
+       const savedTheme = localStorage.getItem('theme');
+       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+       const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+       
+       if (theme === 'dark') {
+         document.documentElement.dataset.theme = 'dark';
+         setIsDark(true);
+       }
+     }, []);
+     
+     const toggleTheme = () => {
+       const newTheme = isDark ? 'light' : 'dark';
+       document.documentElement.dataset.theme = newTheme;
+       localStorage.setItem('theme', newTheme);
+       setIsDark(!isDark);
+     };
+     
+     return (
+       <button 
+         onClick={toggleTheme}
+         className="btn btn-ghost"
+         aria-label="Toggle theme"
+       >
+         {isDark ? '☀️' : '🌙'}
+       </button>
+     );
+   };
+   
+   export default ThemeToggle;
+*/
+
+/* ============================================
+   EXAMPLE 10: ANIMATION WITH SCROLL TRIGGER
+   ============================================ */
+
+/*
+   FILE: frontend/src/hooks/useScrollAnimation.js
+   
+   import { useEffect, useRef } from 'react';
+   
+   const useScrollAnimation = () => {
+     const ref = useRef(null);
+     
+     useEffect(() => {
+       const observer = new IntersectionObserver(
+         ([entry]) => {
+           if (entry.isIntersecting) {
+             entry.target.classList.add('in-view');
+             observer.unobserve(entry.target);
+           }
+         },
+         { threshold: 0.1 }
+       );
+       
+       if (ref.current) {
+         observer.observe(ref.current);
+       }
+       
+       return () => observer.disconnect();
+     }, []);
+     
+     return ref;
+   };
+   
+   export default useScrollAnimation;
+   
+   USAGE IN COMPONENTS:
+   
+   const ref = useScrollAnimation();
+   
+   return (
+     <section ref={ref} className="scroll-fade-in">
+       Content that fades in on scroll
+     </section>
+   );
+   
+   AVAILABLE SCROLL ANIMATION CLASSES:
+   - .scroll-fade-in
+   - .scroll-slide-up
+   - .scroll-slide-left
+   - .scroll-slide-right
+   - .scroll-zoom-in
+*/
+
+/* ============================================
+   EXAMPLE 11: LOADING SKELETON
+   ============================================ */
+
+/*
+   FILE: frontend/src/components/Skeleton.js
+   
+   import React from 'react';
+   
+   const Skeleton = ({ width = '100%', height = '16px' }) => {
+     return (
+       <div 
+         className="loading-skeleton"
+         style={{ width, height }}
+       />
+     );
+   };
+   
+   const SkeletonCard = () => {
+     return (
+       <div className="card p-16">
+         <Skeleton height="24px" className="mb-12" />
+         <Skeleton height="16px" className="mb-8" width="80%" />
+         <Skeleton height="16px" className="mb-8" width="60%" />
+         <Skeleton height="36px" className="mt-16" />
+       </div>
+     );
+   };
+   
+   export { Skeleton, SkeletonCard };
+*/
+
+/* ============================================
+   EXAMPLE 12: RESPONSIVE NAVBAR WITH ACTIVE STATES
+   ============================================ */
+
+/*
+   FILE: frontend/src/components/Navbar.js
+   
+   import React, { useState } from 'react';
+   import { Link } from 'react-router-dom';
+   
+   const Navbar = () => {
+     const [isMenuOpen, setIsMenuOpen] = useState(false);
+     
+     return (
+       <nav className="navbar">
+         <div className="container d-flex justify-between items-center">
+           <div className="navbar-brand">
+             Career Guidance Platform
+           </div>
+           
+           <button 
+             className="navbar-hamburger"
+             onClick={() => setIsMenuOpen(!isMenuOpen)}
+             aria-label="Toggle menu"
+           >
+             <span></span>
+             <span></span>
+             <span></span>
+           </button>
+           
+           <ul className={`navbar-menu ${isMenuOpen ? 'active' : ''}`}>
+             <li className="navbar-menu-item">
+               <Link to="/" className="navbar-menu-link">Home</Link>
+             </li>
+             <li className="navbar-menu-item">
+               <Link to="/mentors" className="navbar-menu-link">Mentors</Link>
+             </li>
+             <li className="navbar-menu-item">
+               <Link to="/dashboard" className="navbar-menu-link">Dashboard</Link>
+             </li>
+             <li className="navbar-menu-item">
+               <Link to="/profile" className="navbar-menu-link">Profile</Link>
+             </li>
+           </ul>
+         </div>
+       </nav>
+     );
+   };
+   
+   export default Navbar;
+*/
+
+/* ============================================
+   CSS CLASS NAMING PATTERNS FOR COMPONENTS
+   ============================================ */
+
+/*
+   When creating custom components, follow these naming patterns:
+   
+   Component Block: .component-name
+   Example: .auth-form, .mentor-list, .booking-card
+   
+   Component Element: .component-name-element
+   Example: .mentor-list-item, .booking-card-header
+   
+   State Modifiers: .component-name[.modifier]
+   Example: .navbar-menu.active, .btn.disabled
+   
+   Size Variants: .component-name-size
+   Example: .btn-sm, .modal-lg
+   
+   Utility Modifiers: -modifier suffix
+   Example: .card-elevated, .text-center
+   
+   Combine classes for flexibility:
+   <div class="card card-elevated hover-lift p-24 rounded-lg">
+     Multiple utility classes + component classes
+   </div>
+*/
+
+/* ============================================
+   BEST PRACTICES & TIPS
+   ============================================ */
+
+/*
+   1. USE UTILITY CLASSES FOR QUICK STYLING:
+      Instead of writing custom CSS, combine utilities:
+      class="p-16 m-8 d-flex gap-12 rounded-md shadow-lg"
+   
+   2. RESPONSIVE DESIGN:
+      Mobile-first approach - base styles are mobile, then add responsive variants:
+      class="grid-cols-1 md-grid-cols-2 lg-grid-cols-3"
+   
+   3. COLOR CONSISTENCY:
+      Use color variables instead of hardcoding colors:
+      style={{ backgroundColor: 'var(--primary)' }}
+      Or better, use utility classes:
+      class="bg-primary"
+   
+   4. ANIMATIONS:
+      Combine animation classes with components:
+      class="card animate-fade-in hover-lift"
+   
+   5. ACCESSIBILITY:
+      Always use semantic HTML and provide proper ARIA labels:
+      <button aria-label="Open menu" className="btn">Menu</button>
+   
+   6. RESPONSIVE TEXT:
+      Use responsive text size utilities:
+      class="text-sm md-text-base lg-text-lg"
+   
+   7. FOCUS STATES:
+      All interactive elements have focus-ring class available:
+      class="btn focus-ring"
+   
+   8. DARK MODE:
+      Components automatically respond to dark mode toggle
+      CSS variables handle color switching
+   
+   9. REUSE COMPONENTS:
+      Create component wrappers for common patterns:
+      <Card>, <Button>, <Modal>, <Table>
+   
+   10. CONDITIONAL CLASSES:
+      Use template literals for conditional classes:
+      className={`btn ${variant ? 'btn-' + variant : ''} ${className}`}
+*/

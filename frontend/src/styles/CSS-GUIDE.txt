@@ -1,0 +1,512 @@
+/* ============================================
+   CSS IMPORT GUIDE FOR APP.JS
+   ============================================
+   
+   Copy the following imports to your App.js file at the top:
+   
+   // Global and Core Styles
+   import './index.css';
+   import './App.css';
+   
+   // Component Styles
+   import './styles/navbar.css';
+   import './styles/sidebar.css';
+   import './styles/components.css';
+   import './styles/utilities.css';
+   
+   // Page Specific Styles
+   import './styles/auth.css';
+   import './styles/dashboard.css';
+   import './styles/student.css';
+   import './styles/mentor.css';
+   import './styles/admin.css';
+   
+   // Advanced Features
+   import './styles/animations.css';
+   import './styles/responsive.css';
+   import './styles/themes.css';
+   
+   ============================================
+   CSS FILE STRUCTURE & PURPOSE
+   ============================================ */
+
+/* FILE: index.css
+   PURPOSE: Global reset, CSS variables, typography, base element styles
+   CONTENTS:
+   - CSS Custom Properties for colors, spacing, breakpoints
+   - Global reset and box-sizing
+   - Base typography (h1-h6, p, body)
+   - Button and input base styles
+   - Helper classes for common patterns
+   - Fundamental animations (fadeIn, spin, pulse, bounce, shimmer)
+   KEY CLASSES:
+   - Color variables: --primary, --secondary, --success, --danger, --warning, --info
+   - Spacing variables: --space-1 through --space-10
+   - Breakpoints: --break-mobile (480px), --break-tablet (768px), --break-desktop (1024px)
+   - Animations: fadeIn, spin, pulse, bounce, shimmer
+   IMPORT: First import (base foundation)
+*/
+
+/* FILE: App.css
+   PURPOSE: Main application layout, navbar, sidebar, authentication pages
+   CONTENTS:
+   - Navbar styling with responsive menu
+   - Sidebar navigation structure
+   - Main content area layout
+   - Login/Register page styles
+   - Form containers and styling
+   - Authorization flow components
+   KEY CLASSES:
+   - .navbar - top navigation bar
+   - .sidebar - left navigation panel
+   - .main - main content area with margin adjustment
+   - .auth-container - authentication page wrapper
+   - .form-control - form input styling
+   IMPORT: Second import (layout foundation)
+*/
+
+/* FILE: navbar.css
+   PURPOSE: Complete navbar component with responsive behavior
+   CONTENTS:
+   - Navbar menu items and layout
+   - Hamburger menu toggle
+   - Dropdown menus
+   - Responsive mobile menu
+   - Navbar brand styling
+   KEY CLASSES:
+   - .navbar-brand - logo/title area
+   - .navbar-menu - navigation items container
+   - .navbar-hamburger - mobile toggle button
+   - .navbar-dropdown - submenu styling
+   - .navbar-menu-item - individual menu items
+   DEPENDENCIES: index.css, App.css
+*/
+
+/* FILE: sidebar.css
+   PURPOSE: Sidebar navigation with collapse/expand functionality
+   CONTENTS:
+   - Sidebar layout and positioning
+   - Menu items with active states
+   - Submenu collapse animation
+   - Sidebar collapse/expand toggle
+   - Icon and text alignment
+   KEY CLASSES:
+   - .sidebar-menu - main menu container
+   - .sidebar-menu-link - navigation links
+   - .sidebar-menu-link.active - active link state
+   - .submenu - nested menu items
+   - .sidebar.collapsed - collapsed sidebar state
+   DEPENDENCIES: index.css, App.css
+*/
+
+/* FILE: auth.css
+   PURPOSE: Authentication pages styling (login, register, password reset)
+   CONTENTS:
+   - Auth container and background
+   - Login/register form styling
+   - Animated card entrance
+   - Form validation states
+   - Password strength indicators
+   - Social login buttons
+   KEY CLASSES:
+   - .auth-container - page wrapper with gradient background
+   - .auth-card - form card with animation
+   - .auth-title - page heading
+   - .form-group - input wrapper
+   - .form-error - error message styling
+   - .password-strength - strength indicator bar
+   DEPENDENCIES: index.css, components.css
+*/
+
+/* FILE: dashboard.css
+   PURPOSE: Shared dashboard styles used by student/mentor/admin dashboards
+   CONTENTS:
+   - Stat cards and metrics display
+   - Mentor item listing
+   - Session card styling
+   - Booking card layout
+   - Management tables
+   - Modal dialogs
+   - Rating display components
+   KEY CLASSES:
+   - .stat-card - statistics display card
+   - .mentor-item - mentor listing item
+   - .session-card - session information card
+   - .booking-card - booking display card
+   - .management-table - data table styling
+   - .modal - dialog box styling
+   - .rating-display - star rating display
+   DEPENDENCIES: index.css, components.css, utilities.css
+*/
+
+/* FILE: student.css
+   PURPOSE: Student specific dashboard components
+   CONTENTS:
+   - Mentor discovery section
+   - Mentor cards for browsing
+   - Book session form
+   - Booking management cards
+   - My bookings list
+   - Give rating form
+   - My sessions view
+   KEY CLASSES:
+   - .mentor-discovery-section - mentor finder container
+   - .mentor-card-student - student view mentor card
+   - .book-session-card - booking form card
+   - .booking-card - booked session display
+   - .rating-form - rating submission form
+   - .student-sessions - active sessions list
+   DEPENDENCIES: index.css, dashboard.css, components.css, utilities.css
+*/
+
+/* FILE: mentor.css
+   PURPOSE: Mentor specific dashboard components
+   CONTENTS:
+   - Overview statistics
+   - Session requests list
+   - Approved sessions display
+   - Availability management
+   - Calendar/schedule display
+   - Ratings and reviews section
+   - Earnings/stats display
+   KEY CLASSES:
+   - .mentor-overview-grid - stats overview layout
+   - .request-item - session request card
+   - .session-card - approved/completed session card
+   - .availability-grid - time slot management
+   - .ratings-overview - review statistics
+   - .earnings-card - financial data display
+   DEPENDENCIES: index.css, dashboard.css, components.css, utilities.css
+*/
+
+/* FILE: admin.css
+   PURPOSE: Admin dashboard specific components
+   CONTENTS:
+   - Admin overview statistics
+   - User management table
+   - Mentor management interface
+   - Category management grid
+   - User action buttons (approve, reject, ban)
+   - Pagination controls
+   - Filtering and sorting
+   - Data export options
+   KEY CLASSES:
+   - .admin-stats-grid - overview statistics layout
+   - .admin-table - user/data management table
+   - .user-row - individual user entry
+   - .manage-categories-grid - category card grid
+   - .category-card - individual category card
+   - .admin-pagination - page navigation
+   - .action-dropdown - bulk action menu
+   DEPENDENCIES: index.css, dashboard.css, components.css, utilities.css
+*/
+
+/* FILE: components.css
+   PURPOSE: Reusable UI component library
+   CONTENTS:
+   - Button variants (primary, secondary, success, danger, info, warning, outline, ghost)
+   - Button sizes (sm, md, lg)
+   - Card variations (flat, elevated, outlined)
+   - Alerts and toast notifications
+   - Badges and labels
+   - Modals and dialogs
+   - Forms and inputs
+   - Tables styling
+   - Dropdowns and select elements
+   - Pagination controls
+   - Breadcrumbs
+   KEY CLASSES:
+   - .btn - button styling with variants
+   - .btn-primary, .btn-secondary, .btn-success, .btn-danger, .btn-info, .btn-warning
+   - .btn-sm, .btn-md, .btn-lg - size variants
+   - .btn-outline, .btn-ghost - style variants
+   - .card - card container
+   - .alert, .alert-success, .alert-danger, .alert-warning, .alert-info
+   - .badge - label/badge styling
+   - .modal - dialog styling
+   - .form-control - input styling
+   - .table - table styling
+   - .dropdown - dropdown menu
+   - .pagination - page navigation
+   DEPENDENCIES: index.css, utilities.css
+*/
+
+/* FILE: utilities.css
+   PURPOSE: Comprehensive utility-first CSS classes
+   CONTENTS:
+   - Display utilities (d-none, d-block, d-inline, d-flex, d-grid, d-table)
+   - Flexbox utilities (flex-center, flex-between, flex-wrap, gap-*)
+   - Grid utilities (grid-cols-1 through grid-cols-6)
+   - Spacing utilities (m*, p*, mt, mb, ml, mr, pt, pb, pl, pr)
+   - Sizing utilities (w-*, h-*, max-w-*, max-h-*)
+   - Typography utilities (text-*, font-*, text-center, text-right, etc)
+   - Color utilities (text-primary, bg-primary, etc for all colors)
+   - Border utilities (border, border-top, border-bottom, etc)
+   - Shadow utilities (shadow-sm, shadow-md, shadow-lg, etc)
+   - Radius utilities (rounded-sm, rounded-md, rounded-lg, rounded-full)
+   - Opacity utilities (opacity-*, hover-opacity-*)
+   - Cursor utilities (cursor-pointer, cursor-default, etc)
+   - Position utilities (position-relative, position-absolute, etc)
+   - Z-index utilities (z-10, z-20, z-30, etc)
+   - Visibility utilities (hidden, visible, overflow-*)
+   - Transform utilities (rotate-*, scale-*, translate-*)
+   KEY CLASSES:
+   - Spacing: p-*, m-*, mt-*, mb-*, ml-*, mr-*, etc (4px base unit)
+   - Display: d-flex, d-grid, d-none, d-block, d-inline
+   - Colors: text-primary, bg-primary, border-primary (all color variants)
+   - Typography: text-center, text-right, font-bold, font-semibold, etc
+   - Grid: grid-cols-1 through grid-cols-6
+   - Responsive: All utilities have mobile/tablet/desktop variants
+   DEPENDENCIES: index.css
+*/
+
+/* FILE: animations.css
+   PURPOSE: Advanced animations and interactive effects
+   CONTENTS:
+   - Entrance animations (fadeIn, slideUp, slideDown, scaleIn, bounceIn, zoomIn, rotateIn)
+   - Continuous animations (spin, pulse, bounce, float, sway, glow, flicker)
+   - Hover effects (hover-lift, hover-scale, hover-rotate, hover-brightness, hover-shadow)
+   - Transitions (transition-base, transition-fast, transition-slow)
+   - Gradient animations (gradient-animate)
+   - Loading states (loading-skeleton, loading-spinner, loading-dots)
+   - Scroll animations (scroll-fade-in, scroll-slide-up, etc with .in-view class)
+   - Button animations (btn-ripple, btn-wave)
+   - Focus ring animations
+   - Backdrop effects
+   - Shimmer and skeleton loading
+   KEY CLASSES:
+   - .animate-fade-in, .animate-scale-in, .animate-bounce-in, etc
+   - .hover-lift, .hover-scale, .hover-rotate, .hover-brightness
+   - .transition-fast, .transition-base, .transition-slow
+   - .gradient-animate
+   - .loading-spinner, .loading-skeleton, .loading-dots
+   - .scroll-fade-in, .scroll-slide-up, .scroll-zoom-in (use .in-view class)
+   - .btn-ripple, .btn-wave - button click effects
+   DEPENDENCIES: index.css, utilities.css
+*/
+
+/* FILE: themes.css
+   PURPOSE: Advanced theming system, color themes, patterns, and accessibility
+   CONTENTS:
+   - Light and dark color theme definitions
+   - Color scheme preference handling
+   - Gradient utilities and patterns
+   - Profile card patterns
+   - Stat widget patterns
+   - Timeline component styling
+   - Progress bar animations
+   - Hero section patterns
+   - Feature grid layouts
+   - Accessibility features (focus states, high contrast, reduced motion)
+   - Print styles
+   KEY CLASSES:
+   - :root - light theme CSS variables
+   - [data-theme="dark"] - dark theme variants
+   - .gradient-primary through .gradient-mesh-* - gradient utilities
+   - .profile-card - reusable profile pattern
+   - .stat-widget - statistics display pattern
+   - .timeline - timeline component
+   - .progress-bar - progress indication
+   - .hero-section - page hero pattern
+   - .feature-grid - feature showcase pattern
+   - @media prefers-color-scheme - system preference support
+   - @media prefers-contrast - high contrast mode
+   - @media prefers-reduced-motion - accessibility feature
+   DEPENDENCIES: index.css, utilities.css, animations.css
+*/
+
+/* FILE: responsive.css
+   PURPOSE: Comprehensive responsive design and media queries
+   CONTENTS:
+   - Tablet breakpoints (768px-1024px) - grid layout adjustments, font size reductions
+   - Mobile breakpoints (480px-768px) - single column layouts, full-width containers
+   - Small mobile breakpoints (320px-480px) - minimal spacing, optimized components
+   - Orientation changes - landscape and portrait handling
+   - Touch device optimizations - larger touch targets (44x44px minimum)
+   - Print styles - printable page styling
+   - Dark mode responsive adjustments
+   - Device-specific optimizations
+   KEY BREAKPOINTS:
+   - 1024px: Tablets and smaller desktops
+   - 768px: Mobile landscape and small tablets
+   - 480px: Mobile portrait devices
+   - 320px: Extra small devices
+   RESPONSIVE ADJUSTMENTS:
+   - Layout: Single column, adjusted sidebars, full-width modals
+   - Typography: Reduced font sizes, adjusted line heights
+   - Spacing: Reduced padding/margins on mobile
+   - Components: Mobile-optimized buttons, tables, forms
+   - Navigation: Mobile sidebar overlay, hamburger menu
+   - Touch: 44px+ minimum touch target size
+   DEPENDENCIES: index.css, App.css, All component CSS files
+*/
+
+/* ============================================
+   CSS IMPORT ORDER (CORRECT SEQUENCE)
+   ============================================ */
+
+/*
+   1. index.css           - Global variables and reset (MUST BE FIRST)
+   2. App.css             - Main layout structure
+   3. navbar.css          - Navbar component
+   4. sidebar.css         - Sidebar component
+   5. components.css      - Reusable UI components
+   6. utilities.css       - Utility classes
+   7. auth.css            - Authentication pages
+   8. dashboard.css       - Shared dashboard styles
+   9. student.css         - Student dashboard specific
+   10. mentor.css         - Mentor dashboard specific
+   11. admin.css          - Admin dashboard specific
+   12. animations.css     - Advanced animations
+   13. responsive.css     - Responsive design (SHOULD BE NEAR END)
+   14. themes.css         - theming and patterns (SHOULD BE LAST)
+
+   This order ensures:
+   - Variables are defined first
+   - Base styles apply before components
+   - Components use utilities after definition
+   - Responsive rules override base styles
+   - Theme overrides come last
+*/
+
+/* ============================================
+   CSS CLASS NAMING CONVENTIONS USED
+   ============================================ */
+
+/*
+   BEM (Block Element Modifier) + Utility-first approach:
+
+   Block: .navbar, .sidebar, .card, .btn
+   Element: .navbar-brand, .card-header, .btn-text
+   Modifier: .navbar-active, .card-elevated, .btn-primary
+
+   Utility Classes:
+   - Spacing: p-4 (padding), m-2 (margin), gap-8 (gap)
+   - Display: d-flex, d-grid, d-none
+   - Colors: text-primary, bg-success, border-danger
+   - Sizing: w-100, h-50, max-w-500
+   - Typography: text-center, font-bold, text-uppercase
+   - Position: position-absolute, z-10
+   - Opacity: opacity-50, opacity-75
+   - Radius: rounded-md, rounded-full
+   - Shadows: shadow-sm, shadow-md, shadow-lg
+   - Flexbox: flex-center, flex-between, flex-wrap
+   - Grid: grid-cols-3, grid-gap-4
+   - Responsive: Prefix with breakpoint (md-d-flex, sm-p-2)
+   - Animations: animate-fade-in, animate-bounce, animate-spin
+   - Hover: hover-lift, hover-scale, hover-brightness
+   - Transitions: transition-base, transition-fast
+   - Accessibility: focus-ring, sr-only
+
+   All classes follow a consistent pattern for easy memorization and discovery.
+*/
+
+/* ============================================
+   HOW TO USE THE CSS FRAMEWORK
+   ============================================ */
+
+/*
+   1. GLOBAL VARIABLES
+      Access CSS variables for consistent theming:
+      - Colors: var(--primary), var(--secondary), etc.
+      - Spacing: var(--space-4), var(--space-8), etc.
+      - Breakpoints: Use in media queries at the defined breakpoints
+      Example: background-color: var(--primary);
+
+   2. COMPONENT STRUCTURE
+      Use semantic HTML with appropriate CSS classes:
+      <div class="card">
+        <h2>Title</h2>
+        <p>Content</p>
+      </div>
+
+   3. LAYOUT
+      Use flexbox/grid utilities for layout:
+      <div class="d-flex gap-16">
+        <div class="flex-1">Column 1</div>
+        <div class="flex-1">Column 2</div>
+      </div>
+
+   4. RESPONSIVE DESIGN
+      Classes automatically adapt at breakpoints:
+      <div class="grid-cols-3">  <!-- 3 columns on desktop -->
+        <!-- Automatically becomes 2 columns on tablet -->
+        <!-- Automatically becomes 1 column on mobile -->
+      </div>
+
+   5. ANIMATIONS
+      Add animation classes for effects:
+      <div class="animate-fade-in">Fades in on load</div>
+      <button class="btn hover-lift">Lifts on hover</button>
+
+   6. THEMING
+      Switch theme with data attribute on html element:
+      document.documentElement.dataset.theme = 'dark';
+      Or use CSS custom properties:
+      document.documentElement.style.setProperty('--primary', '#new-color');
+
+   7. UTILITY FIRST
+      Combine utilities for rapid development:
+      class="p-16 m-8 d-flex gap-12 rounded-md shadow-lg"
+
+   8. CUSTOMIZATION
+      Override variables in App.css or create custom stylesheet:
+      :root {
+        --primary: #your-color;
+        --space-4: 20px;
+      }
+*/
+
+/* ============================================
+   CSS ARCHITECTURE BENEFITS
+   ============================================ */
+
+/*
+   ✓ Modular: Each CSS file has a specific purpose
+   ✓ Maintainable: Easy to locate and update styles
+   ✓ Scalable: Add new components without affecting existing styles
+   ✓ Responsive: Comprehensive breakpoints included
+   ✓ Accessible: WCAG compliant with focus states and high contrast
+   ✓ Performant: Well-organized cascade minimizes specificity issues
+   ✓ Flexible: Utility classes allow rapid prototyping
+   ✓ Themeable: CSS variables enable easy theme switching
+   ✓ Animated: Rich animation library for engaging UI
+   ✓ Professional: Production-ready with comprehensive styling
+*/
+
+/* ============================================
+   QUICK REFERENCE
+   ============================================ */
+
+/*
+   COLORS:
+   --primary: #667eea (Purple)
+   --secondary: #764ba2 (Darker Purple)
+   --success: #10b981 (Green)
+   --danger: #ef4444 (Red)
+   --warning: #f59e0b (Amber)
+   --info: #3b82f6 (Blue)
+   --dark: #1f2937 (Dark Gray)
+   --light: #f9fafb (Light Gray)
+   --text: #111827 (Text Black)
+   --border: #e5e7eb (Border Gray)
+
+   SPACING (all in pixels, base unit = 4px):
+   1 = 4px   | 2 = 8px    | 3 = 12px  | 4 = 16px  | 5 = 20px
+   6 = 24px  | 8 = 32px   | 10 = 40px | 12 = 48px | 16 = 64px
+   20 = 80px | 24 = 96px  | 32 = 128px
+
+   BREAKPOINTS:
+   Mobile: 480px
+   Tablet: 768px
+   Desktop: 1024px
+
+   SHADOWS:
+   xs, sm, md, lg, xl (increasing depth)
+
+   RADIUS:
+   sm = 4px | md = 6px | lg = 8px | xl = 12px | full = 9999px
+
+   TRANSITIONS:
+   fast = 0.15s | base = 0.3s | slow = 0.5s
+*/
